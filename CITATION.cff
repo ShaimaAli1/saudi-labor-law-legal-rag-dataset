@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "Saudi Labor Law Structured Knowledge Base"
+version: 1.0.0
+date-released: "2026-07-13"
+license: CC-BY-4.0
+repository-code: "https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset"
+url: "<add Hugging Face dataset URL after upload>"
+abstract: >
+  A structured, chunk-level Arabic legal corpus of the Saudi Labor Law
+  (نظام العمل السعودي), its Executive Regulations (اللائحة التنفيذية), and
+  five ministerial appendices, comprising 530 annotated segments prepared for
+  statute-grounded Retrieval-Augmented Generation (RAG) and Arabic legal-NLP
+  research. Built as part of the "Automated Arabic Legal Information: An
+  NLP- and LLM-Based Platform for Saudi Labor Law and Contract Analysis"
+  M.Sc. research project (developed platform name: Wifq / وِفق) at Al-Baha
+  University.
+keywords:
+  - arabic-nlp
+  - legal-informatics
+  - retrieval-augmented-generation
+  - saudi-labor-law
+  - legal-rag
+  - dataset
+authors:
+  - family-names: Alghamdi
+    given-names: "Aseel H."
+    affiliation: "Al-Baha University"
+  - family-names: Alghamdi
+    given-names: "Sara O."
+    affiliation: "Al-Baha University"
+  - family-names: Alghamdi
+    given-names: "Shaima A."
+    affiliation: "Al-Baha University"
+  - family-names: Alzahrani
+    given-names: "Abdulkareem"
+    affiliation: "Al-Baha University, Department of Computer Science"
+    role: "Supervisor"
