@@ -137,7 +137,7 @@ Part of the Automated Arabic Legal Information An NLP- and LLM-Based Platform fo
 | Resource | Link |
 |---|---|
 | 📦 This repository (GitHub) | <https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset/> |
-| 🤗 Hugging Face Dataset | `<add HF dataset URL after upload>` |
+| 🤗 Hugging Face Dataset | <https://huggingface.co/datasets/ShaimaAli1/saudi-labor-law-legal-rag-dataset> |
 | 📄 Archival release + DOI (Zenodo) | `<add Zenodo DOI after first tagged release>` |
 | 💻 Wifq application source code | `<add labor-chatbot repository URL>` |
 | 🏛️ Official legal source (MHRSD) | <https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/regulation-and-procedures/> |
