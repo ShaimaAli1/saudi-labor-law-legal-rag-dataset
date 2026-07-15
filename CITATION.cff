@@ -11,6 +11,10 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.21368299"
     description: "Archival release of Saudi Labor Law Structured Knowledge Base v1.0.0 on Zenodo"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21368299"
+    description: "Archival release of Saudi Labor Law Structured Knowledge Base v1.0.0 on Zenodo"
 abstract: >
   A structured, chunk-level Arabic legal corpus of the Saudi Labor Law
   (نظام العمل السعودي), its Executive Regulations (اللائحة التنفيذية), and
