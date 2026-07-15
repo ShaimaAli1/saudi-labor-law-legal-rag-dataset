@@ -231,8 +231,8 @@ If you use this dataset, please cite:
   author       = {Alghamdi, Aseel H. and Alghamdi, Sara O. and Alghamdi, Shaima A. and Alzahrani, Abdulkareem},
   year         = {2026},
   publisher    = {Zenodo},
-  doi = {10.5281/zenodo.21368299},
-  url = {https://doi.org/10.5281/zenodo.21368299},
+  doi          = {10.5281/zenodo.21368299},
+  url          = {https://doi.org/10.5281/zenodo.21368299},
   note         = {Alghamdi, A.H., Alghamdi, S.O., and Alghamdi, S.A. contributed equally to this work.}
 }
 ```
