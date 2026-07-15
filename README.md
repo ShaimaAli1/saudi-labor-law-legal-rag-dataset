@@ -11,6 +11,11 @@ tags:
 size_categories:
 - n<1K
 pretty_name: Saudi Labor Law Structured Knowledge Base
+configs:
+  - config_name: default
+    data_files:
+      - split: train
+        path: "saudi_labor_law_kb_v1_0_0.jsonl"
 ---
 
 <div align="center">
