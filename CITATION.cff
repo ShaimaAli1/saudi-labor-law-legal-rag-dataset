@@ -7,6 +7,10 @@ date-released: "2026-07-13"
 license: CC-BY-4.0
 repository-code: "https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset"
 url: "https://huggingface.co/datasets/wifq-research/saudi-labor-law-legal-rag-dataset"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21368299"
+    description: "Archival release of Saudi Labor Law Structured Knowledge Base v1.0.0 on Zenodo"
 abstract: >
   A structured, chunk-level Arabic legal corpus of the Saudi Labor Law
   (نظام العمل السعودي), its Executive Regulations (اللائحة التنفيذية), and
