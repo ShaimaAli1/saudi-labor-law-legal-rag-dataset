@@ -75,8 +75,8 @@ Each segment is a self-contained legal unit (an article, a *mukarrar* [supplemen
 
 | Property | Value |
 |:---|:---|
-| **File** | `saudi_labor_law_kb_v1_0_0.jsonl` |
-| **Format** | JSON Lines (one JSON object per line) |
+| **File** | `saudi_labor_law_kb_v1_0_0` |
+| **Available formats** | JSONL (primary), CSV, and SQL|
 | **Encoding** | UTF-8 |
 | **Size** | ~1.6 MB (1,668,129 bytes) |
 | **Records** | 530 |
