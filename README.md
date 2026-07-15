@@ -20,11 +20,12 @@ pretty_name: Saudi Labor Law Structured Knowledge Base
 **A statute-grounded Arabic legal corpus for RAG and legal-NLP research**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Dataset Size](https://img.shields.io/badge/segments-530-blue)]()
-[![Fields](https://img.shields.io/badge/fields-36-blue)]()
-[![Language](https://img.shields.io/badge/language-Arabic%20(MSA)-green)]()
-[![DOI](https://img.shields.io/badge/DOI-pending-orange)]()
-[![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-Datasets-yellow)]()
+[![Version](https://img.shields.io/badge/version-v1.0.0-blue)](https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset/releases/tag/v1.0.0)
+[![Dataset Size](https://img.shields.io/badge/segments-530-blue)](https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset)
+[![Fields](https://img.shields.io/badge/fields-36-blue)](https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset)
+[![Language](https://img.shields.io/badge/language-Arabic%20(MSA)-green)](https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset)
+[![DOI](https://zenodo.org/badge/1298863117.svg)](https://doi.org/10.5281/zenodo.21368299)
+[![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-Dataset-yellow)](https://huggingface.co/datasets/wifq-research/saudi-labor-law-legal-rag-dataset)
 
 *نظام العمل السعودي · اللائحة التنفيذية لنظام العمل وملحقاتها*
 
@@ -258,7 +259,7 @@ Part of the *Automated Arabic Legal Information: An NLP- and LLM-Based Platform 
 |:---|:---|
 | 📦 This repository (GitHub) | <https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset/> |
 | 🤗 Hugging Face Dataset | <https://huggingface.co/datasets/wifq-research/saudi-labor-law-legal-rag-dataset> |
-| 📄 Archival release + DOI (Zenodo) | `<add Zenodo DOI after first tagged release>` |
+| 📄 Archival release + DOI (Zenodo) | <https://doi.org/10.5281/zenodo.21368299> |
 | 💻 Wifq application source code | `<add labor-chatbot repository URL>` |
 | 🏛️ Official legal source (MHRSD) | <https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/regulation-and-procedures/> |
 
