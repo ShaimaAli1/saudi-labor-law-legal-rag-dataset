@@ -89,8 +89,8 @@ Each segment is a self-contained legal unit (an article, a *mukarrar* [supplemen
 | `doc_type` | Count | Description |
 |:---|:---:|:---|
 | `نظام_العمل` (LL) | 250 | Saudi Labor Law: 245 articles (1 split into 2 sub-chunks) + 4 *mukarrar* provisions |
-| `لائحة_تنفيذية` (ER) | 57 | Executive Regulations: 37 articles (7 long articles split into 2–8 sub-chunks) + 5 *mukarrar* provisions (6 chunk-level records — one *mukarrar* provision is split into 2 sub-chunks) |
-| `ملحق_1` (App1) | 78 | Unified Model for Work-Organization Bylaws (النموذج الموحد للائحة تنظيم العمل); 1 article split into 2 sub-chunks |
+| `لائحة_تنفيذية` (ER) | 57 | Executive Regulations: 37 articles (6 long articles split into 2–8 sub-chunks) + 5 *mukarrar* provisions (6 chunk-level records — one *mukarrar* provision is split into 2 sub-chunks) |
+| `ملحق_1` (App1) | 78 | Unified Model for Work-Organization Bylaws (النموذج الموحد للائحة تنظيم العمل); 1 article split into 7 sub-chunks |
 | `ملحق_2` (App2) | 8 | Disability accommodation/services table (جدول الترتيبات والخدمات التيسيرية لذوي الإعاقة); 6 sections, 2 of which are split into 2 sub-chunks each |
 | `ملحق_3` (App3) | 20 | Rules for Saudi-employment intermediation activity (ضوابط وقواعد ممارسة نشاط التوسط في توظيف السعوديين); no sub-chunks |
 | `ملحق_4` (App4) | 76 | Rules for recruitment & labor-service-provision activity (قواعد ممارسة نشاط الاستقدام وتقديم الخدمات العمالية); 4 articles split into 2 sub-chunks each |
