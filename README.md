@@ -21,7 +21,7 @@ pretty_name: Saudi Labor Law Structured Knowledge Base
 [![DOI](https://img.shields.io/badge/DOI-pending-orange)]()
 [![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-Datasets-yellow)]()
 
-A structured, chunk-level Arabic legal corpus of the **Saudi Labor Law** (نظام العمل السعودي), its **Executive Regulations** (اللائحة التنفيذية), and **five ministerial appendices** (خمسة ملاحق وزارية), prepared for statute-grounded Retrieval-Augmented Generation (RAG) and legal-NLP research.  The dataset was built as part of the *Automated Arabic Legal Information An NLP- and LLM-Based Platform for Saudi Labor Law and Contract Analysis* M.Sc. Research Project, developed at Al-Baha University.
+A structured, chunk-level Arabic legal corpus of the **Saudi Labor Law** (نظام العمل السعودي), its **Executive Regulations** (اللائحة التنفيذية), and **five ministerial appendices** (خمسة ملاحق وزارية), prepared for statute-grounded Retrieval-Augmented Generation (RAG) and legal-NLP research. The dataset was built as part of the *Automated Arabic Legal Information: An NLP- and LLM-Based Platform for Saudi Labor Law and Contract Analysis* M.Sc. Research Project, developed at Al-Baha University.
 
 **Version:** 1.0.0 &nbsp;|&nbsp; **Release date:** July 2026 &nbsp;|&nbsp; **Legal currency:** amendments effective 19 February 2025 (Royal Decree No. M/44, 8 Safar 1446 AH)
 
@@ -29,7 +29,7 @@ A structured, chunk-level Arabic legal corpus of the **Saudi Labor Law** (نظا
 
 This dataset contains **530 structured segments (chunks)** covering the complete regulatory framework for private-sector employment in Saudi Arabia, current as of the amendments effective **19 February 2025** (Royal Decree No. M/44, 8 Safar 1446 AH).
 
-Each segment is a self-contained legal unit (an article, a *mukarrar* [supplementary] provision, an appendix entry, or a sub-chunk of a long article) enriched with structural, cross-reference, and retrieval-oriented metadata — making it directly usable for dense/lexical retrieval, legal question answering, and compliance-verification pipelines.
+Each segment is a self-contained legal unit (an article, a *mukarrar* [supplementary] provision, an appendix entry, or a sub-chunk of a long article/section) enriched with structural, cross-reference, and retrieval-oriented metadata — making it directly usable for dense/lexical retrieval, legal question answering, and compliance-verification pipelines.
 
 **Official legislative source:** Saudi Ministry of Human Resources and Social Development (MHRSD). *Saudi Labor Law, Executive Regulations, and Ministerial Appendices*. Available at:
 <https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/regulation-and-procedures/>
@@ -44,7 +44,7 @@ Each segment is a self-contained legal unit (an article, a *mukarrar* [supplemen
 | File | `saudi_labor_law_kb_v1_0_0.jsonl` |
 | Format | JSON Lines (one JSON object per line) |
 | Encoding | UTF-8 |
-| Size | ~1.6 MB |
+| Size | ~1.6 MB (1,668,129 bytes) |
 | Records | 530 |
 | Language | Arabic (Modern Standard Arabic, formal legal register) |
 
@@ -52,38 +52,83 @@ Each segment is a self-contained legal unit (an article, a *mukarrar* [supplemen
 
 | Document type (`doc_type`) | Count | Description |
 |---|---|---|
-| `نظام_العمل` | 250 | Saudi Labor Law: 245 articles + 4 *mukarrar* provisions + partitioned sub-chunks |
-| `لائحة_تنفيذية` | 57 | Executive Regulations: 37 articles + 5 *mukarrar* provisions + sub-chunks |
-| `ملحق_1`–`ملحق_5` | 223 | Five ministerial appendices, incl. 4 standard employment-contract templates (permanent, part-time, temporary, seasonal) |
-| **Total** | **530** | Includes 16 sub-chunks from partitioning of long articles |
+| `نظام_العمل` (LL) | 250 | Saudi Labor Law: 245 articles (1 split into 2 sub-chunks) + 4 *mukarrar* provisions |
+| `لائحة_تنفيذية` (ER) | 57 | Executive Regulations: 37 articles (7 long articles split into 2–8 sub-chunks) + 5 *mukarrar* provisions (6 chunk-level records — one *mukarrar* provision is split into 2 sub-chunks) |
+| `ملحق_1` (App1) | 78 | Appendix 1 — Unified Model for Work-Organization Bylaws (النموذج الموحد للائحة تنظيم العمل); 1 article split into 2 sub-chunks |
+| `ملحق_2` (App2) | 8 | Appendix 2 — Disability accommodation/services table (جدول الترتيبات والخدمات التيسيرية لذوي الإعاقة); 6 sections, 2 of which are split into 2 sub-chunks each |
+| `ملحق_3` (App3) | 20 | Appendix 3 — Rules for Saudi-employment intermediation activity (ضوابط وقواعد ممارسة نشاط التوسط في توظيف السعوديين); no sub-chunks |
+| `ملحق_4` (App4) | 76 | Appendix 4 — Rules for recruitment & labor-service-provision activity (قواعد ممارسة نشاط الاستقدام وتقديم الخدمات العمالية); 4 articles split into 2 sub-chunks each |
+| `ملحق_5` (App5) | 41 | Appendix 5 — Unified employment contract templates (النماذج الموحدة لعقود العمل): 4 templates — permanent (16 clauses), part-time (9), casual/temporary (8), seasonal (8); 1 clause split into 2 sub-chunks |
+| **Total** | **530** | Includes **45 sub-chunk records** produced by partitioning **16** long articles/sections/clauses (net +29 records vs. an unpartitioned count) |
+
+> **Partitioning detail (16 parent units → 45 sub-chunk records):** `APP1_72`(7), `REG_14`(8), `REG_27`(3), `REG_38`(3), `APP2_SEC_1`(2), `APP2_SEC_6`(2), `APP4_1`(2), `APP4_8`(2), `APP4_10`(2), `APP4_14`(2), `APP5_C2_CLAUSE_3`(2), `LL_2`(2), `REG_16_MK`(2), `REG_23`(2), `REG_29`(2), `REG_9`(2).
+
+> **Legal status distribution:** `status = سارية` (in force) — 492 records; `status = ملغاة` (repealed/superseded) — 38 records, all within `نظام_العمل`.
 
 ## Schema
 
-Each line is a JSON object. Key fields:
+Each line is a JSON object. The dataset has **36 distinct fields**; no field is universal to all 530 records except the eight listed first. Two fields (`parent_ll_id`, `parent_reg_id`) hold **mixed types** — a single string when one link applies, or a list of strings when several apply — so consumers must handle both shapes.
+
+**Legend:** LL = `نظام_العمل` · ER = `لائحة_تنفيذية` · App1–5 = `ملحق_1`…`ملحق_5`
+
+### Universal fields (present on all 530 records)
 
 | Field | Type | Description |
 |---|---|---|
-| `chunk_id` | string | Unique segment identifier (e.g. `LL_1`, `LL_11_MK`) |
-| `doc_type` | string | Source document category (see table above) |
-| `article_number` / `article_number_display` | int / string | Article number (numeric / display form, e.g. "11 مكرر") |
-| `article_name` | string | Article heading in Arabic |
-| `status` | string | Legal status (e.g. `سارية` = in force) |
-| `is_mukarrar` / `mukarrar_sequence` | bool / int | Marks supplementary ("mukarrar") provisions |
-| `bab_number` / `bab` | int / string | Chapter (باب) number and title |
-| `fasl_number` / `fasl` | int / string | Section (فصل) number and title |
+| `chunk_id` | string | Unique segment identifier (e.g. `LL_1`, `LL_11_MK`, `REG_16_MK1_P1`) |
+| `doc_type` | string | Source document category (see Composition table) |
+| `status` | string | Legal status: `سارية` (in force) or `ملغاة` (repealed/superseded) |
 | `text` | string | Full Arabic legal text of the segment |
 | `embedding_text` | string | Pre-formatted text (hierarchy + article + content) optimized for embedding generation |
-| `refers_to_regulation` / `regulation_ids` | bool / list | Links from a Law article to its Executive Regulation counterpart(s) |
-| `internal_refs` | list | Cross-references to other articles |
+| `internal_refs` | list | Cross-references to other articles (may be empty) |
 | `topics` | list | Topical tags for retrieval/filtering |
-| `amendment_history` | list | Structured record of amending Royal Decrees (type, decree number, Hijri date) |
 | `article_refs` | list | Surface-form and numeral variants (Arabic/Hindi numerals, alternate phrasings) for lexical matching |
-| `appendix_number` / `appendix_title` | int / string | *(appendix records only)* |
-| `contract_type` / `contract_type_display` | string | *(Appendix 5 only)* Employment contract template type |
-| `parent_chunk_id` / `sub_chunk_index` / `total_sub_chunks` | string / int / int | *(sub-chunks only)* Link to parent article for long-article partitioning |
-| `implements_ll` / `parent_ll_id` / `parent_ll_ids` | — | *(Executive Regulation / appendix records)* Links back to the implemented Labor Law article(s) |
 
-> Not every field is present on every record — field availability depends on `doc_type` (e.g. `contract_type` only appears on Appendix 5 records).
+### Article-structure fields (LL, ER, and applicable appendices)
+
+| Field | Type | Applies to | Description |
+|---|---|---|---|
+| `article_number` | int **or null** | LL, ER, App1–4 | Numeric article number; explicitly `null` (key present) on all 8 App2 records, which are organized by section, not article |
+| `article_number_display` | string | LL, ER, App1, App3, App4 | Display form (e.g. `"11 مكرر"`); absent on App2 and App5 |
+| `article_name` | string | LL, ER, App1, App3, App4 | Article heading in Arabic; absent on App2 and App5 |
+| `is_mukarrar` | bool | LL, ER | Marks supplementary ("mukarrar") provisions |
+| `mukarrar_sequence` | int **or null** | LL, ER | Sequence number when `is_mukarrar = true`; explicit `null` (key present, not omitted) for the 297 non-mukarrar LL/ER records |
+| `bab_number` / `bab` | int / string | LL, App3, App4 | Chapter (باب) number and title; **not present in ER** |
+| `fasl_number` / `fasl` | int / string | LL only | Section (فصل) number and title; not present in any other `doc_type`, including ER |
+
+### Cross-reference fields
+
+| Field | Type | Applies to | Description |
+|---|---|---|---|
+| `refers_to_regulation` | bool | LL | Whether the article has a linked Executive Regulation counterpart |
+| `regulation_ids` | list | LL | IDs of the linked Executive Regulation article(s); non-empty ⇔ `refers_to_regulation = true` (verified, no mismatches) |
+| `implements_ll` | list | ER | Labor Law article(s) this regulation implements (never empty on ER records) |
+| `references_appendix` | list | ER | Appendix ID(s) referenced by this regulation article (e.g. `["APP1"]`); may be empty |
+| `parent_ll_id` | **string OR list of strings** | App1, App2, App3, App4 | Labor Law article(s) this appendix entry relates to — single string (86 records) or list (96 records) depending on how many apply |
+| `parent_ll_ids` | list | App5 only | Labor Law article(s) relevant to the contract clause — always a list, even for a single reference |
+| `parent_reg_id` | **string OR list of strings** | App1–5 (all appendices) | Executive Regulation article(s) this appendix entry relates to — single string (147 records) or list (76 records) |
+| `amendment_history` | list | LL, ER | Structured amendment records (key present with `[]` when none apply). Each entry has 4 sub-fields: `amendment_type`, `royal_decree`, `amendment_date_hijri`, `full_note`. Non-empty on 110/307 records |
+
+### Appendix-specific fields
+
+| Field | Type | Applies to | Description |
+|---|---|---|---|
+| `appendix_number` | int | App1–5 | Appendix number 1–5; verified consistent with the `ملحق_N` doc_type on every record |
+| `appendix_title` | string | App1–5 | Appendix title in Arabic (one fixed title per appendix number) |
+| `section_number` / `section_title` | int / string | **App2 only** | Disability-category section number (1–6) and title — undocumented in the previous README revision |
+| `contract_type` / `contract_type_display` | string | **App5 only** | Employment-contract template type — 4 values: `عقد_العمل_الدائم` (permanent, 16), `عقد_العمل_لبعض_الوقت` (part-time, 9), `عقد_العمل_العرضي_المؤقت` (casual/temporary, 8), `عقد_العمل_الموسمي` (seasonal, 8) |
+| `clause_number` / `clause_title` | int / string | **App5 only** | Clause number and heading within the contract template — undocumented in the previous README revision |
+
+### Partitioning fields (sub-chunks only)
+
+| Field | Type | Applies to | Description |
+|---|---|---|---|
+| `parent_chunk_id` | string | LL, ER, App1, App2, App4, App5 (45 records) | ID of the original (pre-partitioning) article/section/clause; **not used in App3**, which has no partitioned records |
+| `sub_chunk_index` | int | same 45 records | 1-based position of this sub-chunk within its parent |
+| `total_sub_chunks` | int | same 45 records | Total number of sub-chunks the parent was split into |
+
+> **Newly documented fields added in this revision:** `clause_number`, `clause_title`, `section_number`, `section_title`, `parent_reg_id`, `references_appendix`. These existed in the released data but were missing from the schema table in the prior README version.
+> **Mixed-type fields clarified in this revision:** `parent_ll_id` and `parent_reg_id` were previously documented with type `—`; they are now specified as string-or-list.
 
 ## Intended Uses
 
@@ -97,6 +142,7 @@ Each line is a JSON object. Key fields:
 - Text reflects the law as of the amendment date noted above; subsequent amendments are not included.
 - This is a **derived, restructured representation** of public legal texts — always verify against the official MHRSD publications for legal/compliance-critical use.
 - Metadata (topics, cross-references, surface-form variants) was generated with LLM assistance and validated manually; residual annotation errors may exist.
+- Two cross-reference fields (`parent_ll_id`, `parent_reg_id`) are not type-uniform (string or list); downstream code must handle both shapes explicitly.
 
 ## License
 
@@ -130,7 +176,7 @@ If you use this dataset, please cite:
 
 - **Dr. Abdulkareem Alzahrani** — M.Sc. Research Project supervisor, Al-Baha University, Department of Computer Science (senior author)
 
-Part of the Automated Arabic Legal Information An NLP- and LLM-Based Platform for Saudi Labor Law and Contract Analysis. Wifq (وِفق) is the developed platform for statute-grounded legal question answering and clause-level employment-contract compliance verification.
+Part of the Automated Arabic Legal Information: An NLP- and LLM-Based Platform for Saudi Labor Law and Contract Analysis. Wifq (وِفق) is the developed platform for statute-grounded legal question answering and clause-level employment-contract compliance verification.
 
 ## Links
 
