@@ -26,7 +26,7 @@ pretty_name: Saudi Labor Law Structured Knowledge Base
 [![DOI](https://img.shields.io/badge/DOI-pending-orange)]()
 [![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-Datasets-yellow)]()
 
-*نظام العمل السعودي · اللائحة التنفيذية · خمسة ملاحق وزارية*
+*نظام العمل السعودي · اللائحة التنفيذية لنظام العمل وملحقاتها*
 
 </div>
 
