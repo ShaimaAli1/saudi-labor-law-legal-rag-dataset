@@ -228,7 +228,7 @@ If you use this dataset, please cite:
 ```bibtex
 @dataset{saudi_labor_law_kb_2026,
   title        = {Saudi Labor Law Structured Knowledge Base},
-  author       = {Alghamdi, Aseel H. and Alghamdi, Sara O. and Alghamdi, Shaima A. and Alzahrani, Abdulkareem},
+  author       = {Alghamdi, Aseel H.* and Alghamdi, Sara O.* and Alghamdi, Shaima A.* and Alzahrani, Abdulkareem},
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.21368299},
