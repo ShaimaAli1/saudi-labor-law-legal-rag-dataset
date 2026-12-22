@@ -1,18 +1,3 @@
----
-license: cc-by-4.0
-language:
-- ar
-tags:
-- legal
-- arabic-nlp
-- rag
-- saudi-labor-law
-- legal-informatics
-size_categories:
-- n<1K
-pretty_name: Saudi Labor Law Structured Knowledge Base
----
-
 <div align="center">
 
 # 📖 Saudi Labor Law Structured Knowledge Base
@@ -24,7 +9,7 @@ pretty_name: Saudi Labor Law Structured Knowledge Base
 [![Dataset Size](https://img.shields.io/badge/segments-530-blue)](https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset)
 [![Fields](https://img.shields.io/badge/fields-36-blue)](https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset)
 [![Language](https://img.shields.io/badge/language-Arabic%20(MSA)-green)](https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset)
-[![DOI](https://zenodo.org/badge/1298863117.svg)](https://doi.org/10.5281/zenodo.21368299)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21368299.svg)](https://doi.org/10.5281/zenodo.21368299)
 [![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-Dataset-yellow)](https://huggingface.co/datasets/wifq-research/saudi-labor-law-legal-rag-dataset)
 
 *نظام العمل السعودي · اللائحة التنفيذية لنظام العمل وملحقاتها*
