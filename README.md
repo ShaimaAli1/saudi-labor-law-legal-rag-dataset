@@ -20,7 +20,7 @@ pretty_name: Saudi Labor Law Structured Knowledge Base
 **A statute-grounded Arabic legal corpus for RAG and legal-NLP research**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Version](https://img.shields.io/badge/version-v1.0.0-blue)](https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-v1.0.2-blue)](https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset/releases/tag/v1.0.2)
 [![Dataset Size](https://img.shields.io/badge/segments-530-blue)](https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset)
 [![Fields](https://img.shields.io/badge/fields-36-blue)](https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset)
 [![Language](https://img.shields.io/badge/language-Arabic%20(MSA)-green)](https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset)
@@ -39,6 +39,7 @@ pretty_name: Saudi Labor Law Structured Knowledge Base
 - [Dataset Structure](#-dataset-structure)
 - [Composition](#-composition)
 - [Schema](#-schema)
+- [Changelog](#-changelog)
 - [Intended Uses](#-intended-uses)
 - [Limitations](#-limitations)
 - [License](#-license)
@@ -57,7 +58,7 @@ A structured, chunk-level Arabic legal corpus of the **Saudi Labor Law** (نظا
 | | | |
 |:---:|:---:|:---:|
 | **Version** | **Release Date** | **Legal Currency** |
-| 1.0.0 | July 2026 | Amendments effective 19 Feb 2025 (Royal Decree No. M/44, 8 Safar 1446 AH) |
+| 1.0.2 | December 2026 | Amendments effective 19 Feb 2025 (Royal Decree No. M/44, 8 Safar 1446 AH) |
 
 </div>
 
@@ -75,16 +76,40 @@ Each segment is a self-contained legal unit (an article, a *mukarrar* [supplemen
 
 | Property | Value |
 |:---|:---|
-| **File** | `saudi_labor_law_kb_v1_0_0` |
+| **File** | `saudi_labor_law_kb_v1_0_2` |
 | **Available formats** | JSONL (primary), CSV, and SQL|
 | **Encoding** | UTF-8 |
-| **Size** | ~1.6 MB (1,668,129 bytes) |
+| **Size** | ~1.7 MB (JSONL) |
 | **Records** | 530 |
 | **Language** | Arabic (Modern Standard Arabic, formal legal register) |
 
 ---
 
+### Quick start
+
+```python
+from datasets import load_dataset
+
+ds = load_dataset("wifq-research/saudi-labor-law-legal-rag-dataset", split="train")
+in_force = ds.filter(lambda r: r["status"] == "سارية")  # exclude repealed articles
+```
+
+Or from a local clone:
+
+```python
+import json
+
+with open("data/saudi_labor_law_kb_v1_0_2.jsonl", encoding="utf-8") as f:
+    records = [json.loads(line) for line in f]
+```
+
+---
+
 ## 🧩 Composition
+
+<div align="center">
+<img src="images/dataset_structure.png" alt="Dataset structure: 530 chunks, of which 250 Labor Law, 57 Executive Regulations and 223 ministerial appendices" width="850">
+</div>
 
 | `doc_type` | Count | Description |
 |:---|:---:|:---|
@@ -173,9 +198,9 @@ Each line is a JSON object. The dataset has **36 distinct fields**; no field is 
 |:---|:---:|:---|:---|
 | `appendix_number` | `int` | App1–5 | Appendix number 1–5; verified consistent with the `ملحق_N` doc_type on every record |
 | `appendix_title` | `string` | App1–5 | Appendix title in Arabic (one fixed title per appendix number) |
-| `section_number` / `section_title` | `int` / `string` | **App2 only** | Disability-category section number (1–6) and title — undocumented in the previous README revision |
+| `section_number` / `section_title` | `int` / `string` | **App2 only** | Disability-category section number (1–6) and title |
 | `contract_type` / `contract_type_display` | `string` | **App5 only** | Employment-contract template type — 4 values: `عقد_العمل_الدائم` (permanent, 16), `عقد_العمل_لبعض_الوقت` (part-time, 9), `عقد_العمل_العرضي_المؤقت` (casual/temporary, 8), `عقد_العمل_الموسمي` (seasonal, 8) |
-| `clause_number` / `clause_title` | `int` / `string` | **App5 only** | Clause number and heading within the contract template — undocumented in the previous README revision |
+| `clause_number` / `clause_title` | `int` / `string` | **App5 only** | Clause number and heading within the contract template |
 
 </details>
 
@@ -191,8 +216,17 @@ Each line is a JSON object. The dataset has **36 distinct fields**; no field is 
 
 </details>
 
-> **✅ Newly documented in this revision:** `clause_number`, `clause_title`, `section_number`, `section_title`, `parent_reg_id`, `references_appendix` — present in the released data but missing from the schema table in the prior README version.
-> **✅ Mixed-type fields clarified:** `parent_ll_id` and `parent_reg_id` were previously documented with type `—`; they are now specified as string-or-list.
+---
+
+## 🔄 Changelog
+
+| Version | Date | Changes |
+|:---|:---|:---|
+| **1.0.2** | Dec 2026 | Restored a missing space in `text` and `embedding_text` of `APP3_18`; synced the corrected amounts to `embedding_text` in `APP3_3` and `APP3_6`; corrected the structure figure and citation metadata |
+| **1.0.1** | Dec 2026 | Corrected two amounts in `text` (`APP3_3`: 500,000 SAR; `APP3_6`: 100,000 SAR) and a spelling error in `APP3_18` |
+| **1.0.0** | Jul 2026 | Initial release |
+
+Record count (530), identifiers, and schema are unchanged across all versions. If you built embeddings from an earlier version, re-embed `APP3_3`, `APP3_6`, and `APP3_18`.
 
 ---
 
@@ -228,8 +262,9 @@ If you use this dataset, please cite:
 ```bibtex
 @dataset{saudi_labor_law_kb_2026,
   title        = {Saudi Labor Law Structured Knowledge Base},
-  author       = {Alghamdi, Aseel H.* and Alghamdi, Sara O.* and Alghamdi, Shaima A.* and Alzahrani, Abdulkareem},
+  author       = {Alghamdi, Aseel H. and Alghamdi, Sara O. and Alghamdi, Shaima A. and Alzahrani, Abdulkareem},
   year         = {2026},
+  version      = {1.0.2},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.21368299},
   url          = {https://doi.org/10.5281/zenodo.21368299},
@@ -237,13 +272,11 @@ If you use this dataset, please cite:
 }
 ```
 
-*(BibTeX will be finalized once the Zenodo DOI is issued — see repository release notes.)*
-
 ---
 
 ## 👥 Authors & Acknowledgments
 
-**Aseel H. Alghamdi**, **Sara O. Alghamdi**, **Shaima A. Alghamdi**\* — M.Sc. AI, Al-Baha University *(dataset construction, annotation pipeline)*
+**Aseel H. Alghamdi**\*, **Sara O. Alghamdi**\*, **Shaima A. Alghamdi**\* — M.Sc. AI, Al-Baha University *(dataset construction, annotation pipeline)*
 
 <sub>\*These authors contributed equally to this work.</sub>
 
@@ -259,8 +292,10 @@ Part of the *Automated Arabic Legal Information: An NLP- and LLM-Based Platform 
 |:---|:---|
 | 📦 This repository (GitHub) | <https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset/> |
 | 🤗 Hugging Face Dataset | <https://huggingface.co/datasets/wifq-research/saudi-labor-law-legal-rag-dataset> |
+| 📊 Kaggle Dataset | <https://www.kaggle.com/datasets/shaimali/saudi-labor-law-structured-knowledge-base> |
 | 📄 Archival release + DOI (Zenodo) | <https://doi.org/10.5281/zenodo.21368299> |
-| 💻 Wifq application source code | `<add labor-chatbot repository URL>` |
+| 💻 Wifq application source code | <https://github.com/ShaimaAli1/wifq-app-public> |
+| 🌐 Wifq live demo | <https://wifq-app.streamlit.app> |
 | 🏛️ Official legal source (MHRSD) | <https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/regulation-and-procedures/> |
 
 <div align="center">
