@@ -1,0 +1,4 @@
+# Keep data files byte-identical to the Zenodo release
+data/*.csv   -text
+data/*.jsonl -text
+data/*.sql   -text linguist-detectable=false

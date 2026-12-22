@@ -47,7 +47,7 @@ A structured, chunk-level Arabic legal corpus of the **Saudi Labor Law** (نظا
 
 </div>
 
-This dataset contains **530 structured segments (chunks)** covering the complete regulatory framework for private-sector employment in Saudi Arabia, current as of the amendments effective **19 February 2025** (Royal Decree No. M/44, 8 Safar 1446 AH).
+This dataset contains **530 structured segments (chunks)** covering the Saudi Labor Law, its Executive Regulations, and five ministerial appendices, current as of the amendments effective **19 February 2025** (Royal Decree No. M/44, 8 Safar 1446 AH).
 
 Each segment is a self-contained legal unit (an article, a *mukarrar* [supplementary] provision, an appendix entry, or a sub-chunk of a long article/section) enriched with structural, cross-reference, and retrieval-oriented metadata — making it directly usable for dense/lexical retrieval, legal question answering, and compliance-verification pipelines.
 
@@ -88,6 +88,8 @@ with open("data/saudi_labor_law_kb_v1_0_2.jsonl", encoding="utf-8") as f:
     records = [json.loads(line) for line in f]
 ```
 
+> **SQL users:** import the `.sql` file once. It has no primary key, so running it again appends duplicate rows.
+
 ---
 
 ## 🧩 Composition
@@ -104,7 +106,7 @@ with open("data/saudi_labor_law_kb_v1_0_2.jsonl", encoding="utf-8") as f:
 | `ملحق_2` (App2) | 8 | Disability accommodation/services table (جدول الترتيبات والخدمات التيسيرية لذوي الإعاقة); 6 sections, 2 of which are split into 2 sub-chunks each |
 | `ملحق_3` (App3) | 20 | Rules for Saudi-employment intermediation activity (ضوابط وقواعد ممارسة نشاط التوسط في توظيف السعوديين); no sub-chunks |
 | `ملحق_4` (App4) | 76 | Rules for recruitment & labor-service-provision activity (قواعد ممارسة نشاط الاستقدام وتقديم الخدمات العمالية); 4 articles split into 2 sub-chunks each |
-| `ملحق_5` (App5) | 41 | Unified employment contract templates (النماذج الموحدة لعقود العمل): 4 templates — permanent (16 clauses), part-time (9), casual/temporary (8), seasonal (8); 1 clause split into 2 sub-chunks |
+| `ملحق_5` (App5) | 41 | Unified employment contract templates (النماذج الموحدة لعقود العمل): 4 templates — permanent (16 clauses), part-time (8), casual/temporary (8), seasonal (8); 1 part-time clause split into 2 sub-chunks |
 | **Total** | **530** | Includes **45 sub-chunk records** produced by partitioning **16** long articles/sections/clauses (net +29 records vs. an unpartitioned count) |
 
 <details>
@@ -121,7 +123,7 @@ with open("data/saudi_labor_law_kb_v1_0_2.jsonl", encoding="utf-8") as f:
 
 ## 🗂️ Schema
 
-Each line is a JSON object. The dataset has **36 distinct fields**; no field is universal to all 530 records except the eight listed first. Two fields (`parent_ll_id`, `parent_reg_id`) hold **mixed types** — a single string when one link applies, or a list of strings when several apply — so consumers must handle both shapes.
+Each line is a JSON object. The dataset has **36 distinct fields**; no field is universal to all 530 records except the eight listed first. Two fields (`parent_ll_id`, `parent_reg_id`) hold **mixed types** — a string in some document types and a list of strings in others (see the cross-reference table) — so consumers must handle both shapes.
 
 > **Legend:** `LL` = نظام_العمل · `ER` = لائحة_تنفيذية · `App1–5` = ملحق_1 … ملحق_5
 
@@ -168,9 +170,9 @@ Each line is a JSON object. The dataset has **36 distinct fields**; no field is 
 | `regulation_ids` | `list` | LL | IDs of the linked Executive Regulation article(s); non-empty ⇔ `refers_to_regulation = true` (verified, no mismatches) |
 | `implements_ll` | `list` | ER | Labor Law article(s) this regulation implements (never empty on ER records) |
 | `references_appendix` | `list` | ER | Appendix ID(s) referenced by this regulation article (e.g. `["APP1"]`); may be empty |
-| `parent_ll_id` | `string` \| `list` | App1, App2, App3, App4 | Labor Law article(s) this appendix entry relates to — single string (86 records) or list (96 records) depending on how many apply |
+| `parent_ll_id` | `string` \| `list` | App1, App2, App3, App4 | Labor Law article(s) this appendix entry relates to — string in App1–2 (86 records), list in App3–4 (96 records) |
 | `parent_ll_ids` | `list` | App5 only | Labor Law article(s) relevant to the contract clause — always a list, even for a single reference |
-| `parent_reg_id` | `string` \| `list` | App1–5 (all appendices) | Executive Regulation article(s) this appendix entry relates to — single string (147 records) or list (76 records) |
+| `parent_reg_id` | `string` \| `list` | App1–5 (all appendices) | Executive Regulation article(s) this appendix entry relates to — string in App1–3 and App5 (147 records), list in App4 (76 records) |
 | `amendment_history` | `list` | LL, ER | Structured amendment records (key present with `[]` when none apply). Each entry has 4 sub-fields: `amendment_type`, `royal_decree`, `amendment_date_hijri`, `full_note`. Non-empty on 110/307 records |
 
 </details>
@@ -256,6 +258,8 @@ If you use this dataset, please cite:
   note         = {Alghamdi, A.H., Alghamdi, S.O., and Alghamdi, S.A. contributed equally to this work.}
 }
 ```
+
+The DOI above always resolves to the latest version. To cite v1.0.2 specifically, use [10.5281/zenodo.25546531](https://doi.org/10.5281/zenodo.25546531).
 
 ---
 
